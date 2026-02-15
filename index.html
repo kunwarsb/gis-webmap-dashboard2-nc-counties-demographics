@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>NC County Population</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body>
+
+    <div id="sidebar">
+        <h2>NC County Popn.</h2>
+
+        <label>Data Variable:</label>
+        <select id="dataVar">
+            <option value="P1_001N" data-type="dec">Population (Total)</option>
+            <option value="B19013_001E" data-type="acs">Median Household Income</option>
+            <option value="P2_002N" data-type="dec">White Population</option>
+            <option value="P2_003N" data-type="dec">Black Population</option>
+            <option value="P2_005N" data-type="dec">Asian Population</option>
+            <option value="P12_001N" data-type="dec">Age (Total)</option>
+        </select>
+
+        <label>Color Scheme:</label>
+        <select id="colorScheme">
+            <option value="Blues">Blues</option>
+            <option value="Reds">Reds</option>
+            <option value="Greens">Greens</option>
+            <option value="Purples">Purples</option>
+        </select>
+
+        <label>Year:</label>
+        <input type="range" id="yearSlider" min="2020" max="2020" value="2020" />
+        <span id="yearLabel">2020</span>
+
+        <label>Search County:</label>
+        <input type="text" id="countySearch" placeholder="e.g. Wake" />
+        <button id="searchBtn">Go</button>
+
+        <button id="downloadCsv">Download CSV</button>
+
+        <div id="legend"></div>
+
+        <h3>Race / Age Breakdown</h3>
+        <div id="charts"></div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
